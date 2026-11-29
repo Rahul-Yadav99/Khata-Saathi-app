@@ -12,7 +12,7 @@ import { formatIndianCurrency } from '@/utils/formatIndianCurrency'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { BlurView } from 'expo-blur'
 import { LinearGradient } from 'expo-linear-gradient'
-import { Eye, EyeClosed, Users2 } from 'lucide-react-native'
+import { Eye, EyeOff, Users2 } from 'lucide-react-native'
 import { useState } from 'react'
 import { FlatList, Modal, RefreshControl, Text, TouchableOpacity, View } from 'react-native'
 import { moderateScale } from 'react-native-size-matters'
@@ -119,13 +119,12 @@ const HomeScreen = () => {
                                 size={moderateScale(18)}
                             />
                         ) : (
-                            <EyeClosed
+                            <EyeOff
                                 color={colors.white}
                                 size={moderateScale(18)}
                             />
                         )}
                     </BlurView>
-
                 </TouchableOpacity>
             </LinearGradient>
             <FlatList
