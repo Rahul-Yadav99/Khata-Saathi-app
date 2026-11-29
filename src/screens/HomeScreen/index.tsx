@@ -10,9 +10,11 @@ import { colors, spacing } from '@/theme/designSystem'
 import { typography } from '@/theme/typography'
 import { formatIndianCurrency } from '@/utils/formatIndianCurrency'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { Users2 } from 'lucide-react-native'
+import { BlurView } from 'expo-blur'
+import { LinearGradient } from 'expo-linear-gradient'
+import { Eye, EyeClosed, Users2 } from 'lucide-react-native'
 import { useState } from 'react'
-import { FlatList, Modal, RefreshControl, Text, View } from 'react-native'
+import { FlatList, Modal, RefreshControl, Text, TouchableOpacity, View } from 'react-native'
 import { moderateScale } from 'react-native-size-matters'
 import { styles } from './style'
 
@@ -22,6 +24,7 @@ const HomeScreen = () => {
     const [visible, setVisible] = useState(false);
     const [partyName, setPartyName] = useState('');
     const [partyPhone, setPartyPhone] = useState('');
+    const [isHidden, setIsHidden] = useState(false);
 
     const { data, refetch, isLoading, isError } = useQuery({
         queryKey: ['getAllCustomers'],
@@ -73,23 +76,64 @@ const HomeScreen = () => {
 
     return (
         <SafeScreen>
+            <Header onPress={() => setVisible(true)} />
+            <LinearGradient
+                colors={['royalblue', colors.accentColor, colors.primaryColor]}
+                start={{ x: 0.8, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.cardContainer}
+            >
+                {/* Virtual Card */}
+                <View style={styles.subCardContainer}>
+                    <Text style={styles.cardTittle}>Virtual card</Text>
+                    <Text style={styles.cardName}>KHATA SAATHI</Text>
+                </View>
+                <View style={styles.priceContainer}>
+                    <Text style={styles.personalText}>You have to Collect</Text>
+                    {
+                        isHidden
+                            ?
+                            <Text numberOfLines={2} style={styles.hiddenText}>
+                                ₹ . . . .
+                            </Text>
+                            :
+                            <Text numberOfLines={2} style={styles.priceText}>
+                                {`${formatIndianCurrency(data?.totalCurrentBalance || 0)}`}
+                            </Text>
+                    }
+                </View>
+                <TouchableOpacity
+                    onPress={() => setIsHidden(!isHidden)}
+                    hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                    activeOpacity={0.7}
+                    style={styles.hideButton}
+                >
+                    <BlurView
+                        intensity={50}
+                        tint="light"
+                        style={styles.buttonBlur}
+                    >
+                        {isHidden ? (
+                            <Eye
+                                color={colors.white}
+                                size={moderateScale(18)}
+                            />
+                        ) : (
+                            <EyeClosed
+                                color={colors.white}
+                                size={moderateScale(18)}
+                            />
+                        )}
+                    </BlurView>
+
+                </TouchableOpacity>
+            </LinearGradient>
             <FlatList
                 data={data?.data ?? []}
                 keyExtractor={(item) => item._id}
                 renderItem={({ item }) => (
                     <CustomerCard item={item} />
                 )}
-                ListHeaderComponent={
-                    <>
-                        <Header onPress={() => setVisible(true)} />
-                        <View style={styles.priceContainer}>
-                            <Text style={styles.personalText}>You have to Collect</Text>
-                            <Text numberOfLines={2} style={styles.priceText}>
-                                {`${formatIndianCurrency(data?.totalCurrentBalance || 0)}`}
-                            </Text>
-                        </View>
-                    </>
-                }
                 ItemSeparatorComponent={
                     <View style={{ height: moderateScale(0.7), backgroundColor: colors.lightGray }}></View>
                 }

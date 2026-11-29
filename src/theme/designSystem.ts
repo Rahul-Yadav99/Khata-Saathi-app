@@ -10,6 +10,7 @@ export const colors = {
     backgroundColor: '#fcfcfa',
     accentColor: "#FF7A00",
     white: '#FFFFFF',
+    offWhite: '#FFFFE4',
     backgroundLightBlue: '#EEF2FF',
     backgroundGreen: '#e8f5e8',
     backgroundRed: '#FFE4E6',
@@ -19,7 +20,8 @@ export const colors = {
     bgGreen: '#F0FDF4',
     green: '#0FA958',
     lightGray: '#f0efeb',
-    darkGray: '#4A4A4A'
+    darkGray: '#4A4A4A',
+    royalBlue: '#4169E1',
 }
 
 export const spacing = {
