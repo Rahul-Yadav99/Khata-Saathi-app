@@ -76,14 +76,15 @@ const HomeScreen = () => {
 
     return (
         <SafeScreen>
+            {/* Header */}
             <Header onPress={() => setVisible(true)} />
+            {/* Virtual Card */}
             <LinearGradient
-                colors={['royalblue', colors.accentColor, colors.primaryColor]}
+                colors={[colors.primaryColor, colors.accentColor, colors.primaryColor]}
                 start={{ x: 0.8, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={styles.cardContainer}
             >
-                {/* Virtual Card */}
                 <View style={styles.subCardContainer}>
                     <Text style={styles.cardTittle}>Virtual card</Text>
                     <Text style={styles.cardName}>KHATA SAATHI</Text>

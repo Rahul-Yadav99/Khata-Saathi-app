@@ -1,6 +1,6 @@
 import { colors } from '@/theme/designSystem'
 import { Tabs } from 'expo-router'
-import { Activity, EllipsisIcon, IndianRupee, Users2 } from 'lucide-react-native'
+import { Activity, EllipsisIcon, IndianRupee, ScanQrCode, Users2 } from 'lucide-react-native'
 import { moderateScale } from 'react-native-size-matters'
 
 const TabsLayout = () => {
@@ -35,6 +35,15 @@ const TabsLayout = () => {
                     title: 'Dashboard',
                     tabBarIcon: ({ color }) => (
                         <Activity size={moderateScale(18)} color={color} />
+                    )
+                }}
+            />
+            <Tabs.Screen
+                name='scan'
+                options={{
+                    title: 'Scan',
+                    tabBarIcon: ({ color }) => (
+                        <ScanQrCode size={moderateScale(18)} color={color} />
                     )
                 }}
             />
