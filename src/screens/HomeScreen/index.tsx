@@ -80,7 +80,7 @@ const HomeScreen = () => {
             <Header onPress={() => setVisible(true)} />
             {/* Virtual Card */}
             <LinearGradient
-                colors={[colors.primaryColor, colors.accentColor, colors.primaryColor]}
+                colors={[colors.primaryColor, colors.royalBlue, colors.primaryColor]}
                 start={{ x: 0.8, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={styles.cardContainer}
